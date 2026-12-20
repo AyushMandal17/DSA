@@ -4,12 +4,12 @@ public:
          int n = nums.size();
        int low = 0 , high = n-1;
        while(low<=high){
-        int mid = (high + low)/2;
+        int mid = low + (high - low)/2;
         if(nums[mid] == target){return true;}
         else if(nums[low] == nums[mid] && nums[mid] == nums[high]){
             low = low +1;
             high = high -1;
-            continue;
+            
         }
         else if(nums[low]<= nums[mid]){
        if (nums[low]<=target && target<=nums[mid]){
