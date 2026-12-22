@@ -1,41 +1,27 @@
 class Solution {
 public:
-
-long long totalhours(vector<int>& group , int hourly ){
-    long long totalhours = 0;
-    for(int i = 0 ; i<group.size(); i++){
-        totalhours += ceil((double)group[i]/(double)hourly);
+    int minEatingSpeed(vector<int>& piles, int h) {
+        int n = piles.size();
+        int maxi =0;
+        for(int i=0; i<n;i++){
+            maxi = max(maxi, piles[i]);
         }
-                return totalhours;
-}
-int highestpile1(vector<int> cell ){
-                int highestpile = INT_MIN;
-        for(int i =  0; i<cell.size(); i++){
-        highestpile = max(highestpile ,cell[i] );
-        }
-        return highestpile;
-        }
-
-    int minEatingSpeed(vector<int> piles, int h) {
-        int maxi = highestpile1(piles);
-        int answer = 0;
-
-        int low = 1 , high = maxi;
+        int ans =0;
+        int low =1 , high = maxi;
         while(low<=high){
-            int mid = low + (high - low)/2;
-            long long rnd = totalhours(piles , mid);
-            if(rnd<=h){
-                answer = mid;  
-                 high = mid-1;
+            int mid = (low+high)/2;
+            long long b =0;
+            for(int i =0; i<n;i++){
+                b += ceil((double)piles[i]/mid);;
             }
-            else{
+            if(b <=h){
+                ans =mid;
+                high = mid-1;
+            }
+            else if(b>h){
                 low = mid+1;
             }
         }
-        return answer;
-        }
-        
-        
-        
-    
+        return ans;
+    }
 };
