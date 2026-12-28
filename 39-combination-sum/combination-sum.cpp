@@ -1,8 +1,8 @@
 class Solution {
 public:
-    void backtrack(int index , int target, vector<int>& candidates, vector<int>& current, vector<vector<int>>& ans){
+    void backtrack(int index , int target, vector<int>& candidates, vector<int>& current, set<vector<int>>& ans){
         if(target ==0){
-            ans.push_back(current);
+            ans.insert(current);
             return;
         }
         if(index==candidates.size()){
@@ -16,9 +16,10 @@ public:
         backtrack(index+1 ,target,candidates, current, ans);
     }
     vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
-        vector<vector<int>> ans;
+        set<vector<int>> ans;
         vector<int> current;
         backtrack(0, target, candidates, current, ans);
-        return ans;
+        vector<vector<int>> answer(ans.begin(), ans.end());
+        return answer;
     }
 };
